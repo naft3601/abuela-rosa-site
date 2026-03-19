@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+:root {
+  /* Мистическая палитра — травы + лаванда + золото (насыщенные, без белого) */
+  --ivory: #E8E0F0;
+  --ivory-warm: #E2D8EC;
+  --cream: #DDD2E8;
+  --linen: #D6CCE2;
+  --sage: #6B7B5E;
+  --sage-soft: #8A9B7A;
+  --sage-muted: rgba(107, 123, 94, 0.15);
+  --herb: #5C6B4F;
+  --gold: #B8941F;
+  --gold-soft: #C9A227;
+  --gold-muted: rgba(184, 148, 31, 0.25);
+  --mystic-lavender: #D4CCE4;
+  --mystic-violet: rgba(148, 130, 180, 0.2);
+  --twilight: rgba(120, 100, 150, 0.08);
+  --terracotta: #A67B54;
+  --terracotta-soft: #C4956E;
+  --earth: #4A3C30;
+  --earth-soft: #6B5C50;
+  --champagne: #9A8B72;
+  --text-primary: #3D3530;
+  --text-secondary: #5C5148;
+  --text-muted: #7A6F64;
+  --border-sage: rgba(107, 123, 94, 0.25);
+  --border-gold: rgba(184, 148, 31, 0.35);
+  --border-mystic: rgba(148, 130, 180, 0.2);
+  --charcoal: var(--linen);
+  --charcoal-light: var(--cream);
+  --charcoal-soft: rgba(107, 123, 94, 0.08);
+}
+
+@theme inline {
+  --color-sage: var(--sage);
+  --color-gold: var(--gold);
+  --color-ivory: var(--ivory);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--text-primary);
+}
+
+.font-headline {
+  font-family: var(--font-headline), Georgia, "Times New Roman", serif;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Мистический фон — лаванда + травы (без белого) */
+.bg-paper {
+  background: linear-gradient(180deg, #EDE8F2 0%, #E6E0ED 50%, #DFD8E8 100%);
+}
+
+/* Полоса proof — лаванда + травяной оттенок */
+.bg-proof-herb {
+  background: linear-gradient(135deg, #E0DCE8 0%, #DBDCE4 30%, #D6DCE0 100%);
+}
+
+/* Полоса proof — лаванда + травяной оттенок */
+.bg-proof-herb {
+  background: linear-gradient(90deg, #DED8E8 0%, #DAD8E4 30%, #D8DCE2 70%, #DAD8E4 100%);
+}
+
+/* Узор — травы + звёзды (мистическая магия) */
+.pattern-herbs {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 10c-5 12-10 22-10 35 0 8 5 16 10 18 5-2 10-10 10-18 0-13-5-23-10-35z' fill='%236B7B5E' fill-opacity='0.05'/%3E%3Cpath d='M30 55c4 3 8 6 8 6s-4-3-8-6zm60 0c-4 3-8 6-8 6s4-3 8-6z' fill='%239480B4' fill-opacity='0.06'/%3E%3Cpath d='M60 85c4-6 8-12 12-16 0-5-5-9-12-14-7 5-12 9-12 14 4 4 8 10 4 16z' fill='%23B8941F' fill-opacity='0.07'/%3E%3Ccircle cx='20' cy='75' r='1.5' fill='%239480B4' fill-opacity='0.12'/%3E%3Ccircle cx='100' cy='45' r='1.5' fill='%23B8941F' fill-opacity='0.15'/%3E%3Ccircle cx='60' cy='20' r='1' fill='%23D4CCE4' fill-opacity='0.2'/%3E%3Ccircle cx='85' cy='90' r='1' fill='%23D4CCE4' fill-opacity='0.15'/%3E%3C/svg%3E");
+}
+
+/* Полоса proof — лаванда + травяной оттенок */
+.bg-proof-herb {
+  background: linear-gradient(90deg, #E2DCE8 0%, #DED8E4 25%, #DADCE2 50%, #D8DCE4 75%, #DCE0E4 100%);
+}
+
+/* Полоса proof — лаванда + травяной оттенок */
+.bg-proof-herb {
+  background: linear-gradient(90deg, #DFDAE8 0%, #DBD8E4 50%, #D8DCE2 100%);
+}
+
+/* Полоса proof — лаванда + травяной оттенок */
+.bg-proof-herb {
+  background: linear-gradient(90deg, #E0DCE8 0%, #DCD8E4 30%, #D8DCE2 70%, #DCE0E4 100%);
+}
+
+/* Секции — лавандово-травяной градиент */
+.bg-section-dark,
+.bg-section-charcoal {
+  background: linear-gradient(180deg, #E8E2F0 0%, #E2DBEA 100%);
+}
+
+.bg-section-hero {
+  background: linear-gradient(180deg, #EBE6F2 0%, #E5DEEB 40%, #DFD8E6 100%);
+}
+
+.bg-section-herb {
+  background: linear-gradient(180deg, #E8E4EC 0%, #E0DAE6 50%, #DAD2E2 100%);
+  background-image:
+    linear-gradient(180deg, #E8E4EC 0%, #E0DAE6 50%, #DAD2E2 100%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 5c-3 6-6 12-6 20 0 4 3 8 6 9 3-1 6-5 6-9 0-8-3-14-6-20z' fill='%236B7B5E' fill-opacity='0.04'/%3E%3Ccircle cx='15' cy='15' r='1' fill='%239480B4' fill-opacity='0.08'/%3E%3Ccircle cx='65' cy='55' r='1' fill='%23D4CCE4' fill-opacity='0.1'/%3E%3C/svg%3E");
+}
+
+/* Карточки — лавандовый фон с травяной границей */
+.card-premium {
+  background: linear-gradient(135deg, rgba(238, 232, 246, 0.98) 0%, rgba(230, 222, 240, 0.98) 50%, rgba(220, 212, 232, 0.95) 100%);
+  border: 1px solid var(--border-sage);
+  box-shadow: 
+    0 4px 24px rgba(148, 130, 180, 0.1),
+    0 0 0 1px rgba(212, 204, 228, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border-left: 4px solid var(--sage);
+}
+
+.card-premium:hover {
+  border-color: var(--sage-soft);
+  box-shadow: 
+    0 12px 40px rgba(107, 123, 94, 0.1),
+    0 0 0 1px rgba(107, 123, 94, 0.08);
+}
+
+/* Рамка портрета — мистическая с лавандовым оттенком */
+.frame-portrait {
+  border: 2px solid var(--border-sage);
+  box-shadow: 
+    0 16px 48px rgba(148, 130, 180, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Разделитель — мистический (травы + лаванда + золото) */
+.divider-premium {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-sage), var(--border-mystic), var(--border-gold), var(--border-mystic), var(--border-sage), transparent);
+  opacity: 0.75;
+}
+
+/* Орнамент трав между секциями */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+
+.divider-ornament::before,
+.divider-ornament::after {
+  content: "";
+  flex: 1;
+  max-width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-sage), var(--border-mystic), var(--gold-muted));
+}
+
+.divider-ornament::after {
+  background: linear-gradient(90deg, var(--gold-muted), var(--border-mystic), var(--border-sage), transparent);
+}
+
+/* CTA кнопка — премиум золото/травы */
+.btn-gold {
+  background: linear-gradient(135deg, #B8941F 0%, #9A7B18 50%, #8A6B14 100%);
+  color: #FAF8F4;
+  box-shadow: 
+    0 4px 20px rgba(107, 123, 94, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #C9A227 0%, #B8941F 50%, #9A7B18 100%);
+  box-shadow: 0 6px 28px rgba(107, 123, 94, 0.3);
+}
+
+/* Кнопка outline — травяная обводка */
+.btn-outline-gold,
+.btn-outline-sage {
+  border: 2px solid var(--sage);
+  color: var(--herb);
+  background: transparent;
+}
+
+.btn-outline-gold:hover,
+.btn-outline-sage:hover {
+  background: var(--sage-muted);
+}
+
+/* Текст золотой/травяной */
+.text-gold {
+  color: var(--gold);
+}
+
+/* Свечение для hero — мистическое (лаванда + золото + травы) */
+.hero-glow {
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(148, 130, 180, 0.06) 0%, rgba(212, 204, 228, 0.04) 20%, rgba(107, 123, 94, 0.04) 40%, rgba(184, 148, 31, 0.02) 50%, transparent 65%);
+}
+
+/* Рамка фото в hero — элегантная с золотым акцентом */
+.hero-photo-frame {
+  box-shadow:
+    0 25px 60px rgba(74, 60, 48, 0.22),
+    0 12px 30px rgba(107, 123, 94, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 0 0 3px rgba(107, 123, 94, 0.2),
+    0 0 0 6px rgba(184, 148, 31, 0.1);
+}
+
+/* Финальный CTA — лавандовый градиент */
+.cta-premium {
+  background: linear-gradient(180deg, #E5DEEB 0%, #DFD6E6 50%, #D8CFE2 100%);
+  border-top: 1px solid var(--border-mystic);
+}
+
+/* Полоса proof — лаванда + травяной оттенок */
+.bg-proof-herb {
+  background: linear-gradient(90deg, #E0DCE8 0%, #DCDAE4 30%, #D8DCE0 70%, #DCE0DC 100%);
+}
+
+/* Совместимость */
+.bg-section-honey,
+.bg-section-wheat,
+.bg-section-sage {
+  background: linear-gradient(180deg, #E8E2F0 0%, #E2DBEA 100%);
+}
+
+.pattern-strip {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 4px,
+    var(--sage-muted) 4px,
+    var(--sage-muted) 8px
+  );
+  opacity: 0.5;
+}
+
+.frame-healer {
+  border: 1px solid var(--border-sage);
+  border-left: 4px solid var(--sage);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.card-accent-sage,
+.card-accent-terracotta,
+.card-accent-honey {
+  border-left: 4px solid var(--sage);
+}
+
+.block-white-magic {
+  border: 2px solid var(--border-mystic);
+  background: linear-gradient(135deg, rgba(232, 224, 242, 0.98) 0%, rgba(224, 214, 236, 0.98) 50%, rgba(214, 202, 228, 0.95) 100%);
+  box-shadow: 0 4px 24px rgba(148, 130, 180, 0.12);
+}
+
+.shadow-card {
+  box-shadow: 0 4px 24px rgba(107, 123, 94, 0.08), 0 0 0 1px rgba(107, 123, 94, 0.06);
+}
+
+/* Мягкая тень для карточек и header */
+.shadow-soft {
+  box-shadow: 0 2px 12px rgba(107, 123, 94, 0.06);
+}
+
+/* Тень «свечи» — тёплый акцент для контактных блоков */
+.shadow-candle {
+  box-shadow: 0 4px 20px rgba(184, 148, 31, 0.12), 0 2px 8px rgba(107, 123, 94, 0.06);
+}
+
+.shadow-candle-lg {
+  box-shadow: 0 6px 28px rgba(184, 148, 31, 0.18), 0 4px 12px rgba(107, 123, 94, 0.08);
+}
+
+.text-sage {
+  color: var(--sage);
+}
